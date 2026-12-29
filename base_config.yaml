@@ -1,0 +1,12 @@
+experiment: experiment
+architecture: cnn_bn
+augment: false
+epochs: 20
+batch_size: 64
+lr: 0.003
+train_split: 0.9
+val_split: 0.05
+test_split: 0.05
+seed: 42
+data_dir: ./data
+num_workers: 4
