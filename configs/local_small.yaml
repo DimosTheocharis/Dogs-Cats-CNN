@@ -1,12 +1,12 @@
 # Small experiment, to check locally that everything works before a full training on Colab.
-# The dataset has about 25000 images, so: train = 2000, validation = 1000, test = 1250
+# The dataset has about 25000 images, so: train = 1000, validation = 250, test = 250
 architecture: cnn_bn
 augment: false
 epochs: 5
 batch_size: 64
 lr: 0.001
-train_split: 0.08
-val_split: 0.04
-test_split: 0.05
+train_split: 0.04
+val_split: 0.01
+test_split: 0.01
 seed: 42
 num_workers: 4

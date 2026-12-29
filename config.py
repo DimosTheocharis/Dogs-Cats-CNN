@@ -9,7 +9,7 @@ Every setting has ONE default, in the Config dataclass below. Values are resolve
     3. arguments typed on the command line
 
 Example:
-    python train.py --config base_config.yaml --epochs 40 --no-augment
+    python train.py --config configs/base_config.yaml --epochs 40 --no-augment
 """
 import argparse
 from dataclasses import dataclass, fields, asdict
@@ -119,5 +119,5 @@ def load_config(argv=None) -> Config:
 
 
 if __name__ == "__main__":
-    # Quick check: python config.py --config base_config.yaml --epochs 3
+    # Quick check: python config.py --config configs/base_config.yaml --epochs 3
     print(yaml.safe_dump(asdict(load_config()), sort_keys=False))
