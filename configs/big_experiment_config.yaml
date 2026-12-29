@@ -1,0 +1,13 @@
+architecture: big_cnn_bn_dropout
+augment: true
+epochs: 50
+batch_size: 128
+lr: 0.01
+weight_decay: 0.01
+scheduler: onecycle
+train_split: 0.9
+val_split: 0.05
+test_split: 0.05
+seed: 42
+num_workers: 2
+prepend_timestamp: true
