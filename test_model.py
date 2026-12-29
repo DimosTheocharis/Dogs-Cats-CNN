@@ -1,11 +1,11 @@
 """
 Test a saved model on a folder of cat and dog images.
 
-DATASET_PATH must contain one folder per class, Cat/ and Dog/.
+The folder (--data_dir) must contain one folder per class, Cat/ and Dog/.
 The files config.yaml and normalization.yaml must be in the same folder as the model.
 
 Example:
-    python test_model.py --model "experiments/<experiment folder>/model.pt"
+    python test_model.py --model "experiments/<experiment folder>/model.pt" --data_dir "data/production"
 """
 import argparse
 from pathlib import Path
@@ -17,7 +17,6 @@ import torch
 from components.dataset import CLASSES, CatsDogsDataset, create_loader
 from train import ARCHITECTURES, normalize
 
-DATASET_PATH = "MyOwnImages"
 BATCH_SIZE = 64
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -27,10 +26,14 @@ def load_model(model_path):
     """Return the trained model and the mean and std of its training images."""
     folder = Path(model_path).parent
     with open(folder / "config.yaml") as f:
-        architecture = yaml.safe_load(f)["architecture"]
-    print(f"Architecture = {architecture}")
+        config = yaml.safe_load(f)
 
-    model = ARCHITECTURES[architecture]()
+    print(f"Model: {model_path}")
+    print("Training configuration:")
+    for name, value in config.items():
+        print(f"  {name}: {value}")
+
+    model = ARCHITECTURES[config["architecture"]]()
     model.load_state_dict(torch.load(model_path, map_location="cpu", weights_only=True))
     model.to(device).eval()
 
@@ -45,10 +48,12 @@ def load_model(model_path):
 def main():
     parser = argparse.ArgumentParser(description="Test a saved model on a folder of images")
     parser.add_argument("--model", required=True, help="path of the saved .pt model")
+    parser.add_argument("--data_dir", default="data/production", help="folder with the test images, in Cat/ and Dog/")
     args = parser.parse_args()
 
     model, mean, std = load_model(args.model)
-    dataset = CatsDogsDataset(DATASET_PATH)
+    dataset = CatsDogsDataset(args.data_dir)
+    print(f"Test images: {args.data_dir} ({len(dataset)} images)\n")
     labels = torch.tensor(dataset.labels)
 
     with torch.no_grad():
