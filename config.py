@@ -36,7 +36,7 @@ class Config:
     test_split: float = 0.05
 
     # Where things are on this machine (better given on the command line than in the yaml)
-    data_dir: str = "./data"            # must contain PetImages/. If it is missing, it gets downloaded there
+    data_dir: str = "./data/development"    # contains Cat/ and Dog/. If they are missing, they get downloaded there
     num_workers: int = 4                # processes that load images in parallel (0 = no extra processes)
     output_dir: str = "./experiments"   # experiment folders are created in here
     prepend_timestamp: bool = True      # experiment folder = "<timestamp> <experiment>"

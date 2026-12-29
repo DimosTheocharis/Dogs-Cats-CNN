@@ -10,6 +10,12 @@ IMAGE_SIZE = 128
 EXTENSIONS = [".jpg", ".jpeg", ".png"]
 
 
+def dataset_exists(data_dir) -> bool:
+    """Return True if data_dir contains the folders Cat/ and Dog/ and they are not empty."""
+    folders = [Path(data_dir, name) for name in CLASSES]
+    return all(folder.is_dir() and any(folder.iterdir()) for folder in folders)
+
+
 class CatsDogsDataset(Dataset):
     """
     Images of cats and dogs, read from the disk one by one when they are needed.

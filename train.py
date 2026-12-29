@@ -12,7 +12,7 @@ from architectures.cnn import cnn_model
 from architectures.cnn_bn import cnn_bn_model
 from architectures.cnn_bn_dropout import cnn_bn_dropout_model
 from architectures.big_cnn_bn_dropout import big_cnn_bn_dropout_model
-from components.dataset import CatsDogsDataset, split_dataset, create_loader
+from components.dataset import CatsDogsDataset, dataset_exists, split_dataset, create_loader
 from components.logger import Logger
 from config import load_config, Config
 from download_dataset import download_dataset
@@ -140,8 +140,9 @@ def train(model: nn.Module, train_loader, val_loader, mean, std,
     return history
 
 def load_data(data_dir):
-    # data_dir must contain the folder "PetImages". If it is missing, it gets downloaded there
-    return CatsDogsDataset(download_dataset(data_dir))
+    if not dataset_exists(data_dir):
+        download_dataset(data_dir)
+    return CatsDogsDataset(data_dir)
 
 
 def compute_mean_std(loader):
