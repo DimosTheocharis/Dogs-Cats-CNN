@@ -1,5 +1,6 @@
 .venv
 *.pyc
-data
+data/*
+!data/production
 experiments/
 tests
