@@ -4,6 +4,15 @@ A convolutional neural network that looks at a photo and says if it shows a dog 
 
 I built the network (a CNN) in PyTorch and trained it from scratch, without using a pretrained model.
 
+## Try it online
+
+I used this model to build a full stack web app: you upload a photo and it tells you if it shows a dog, a cat or something else.
+
+- **[Open the app](https://is-it-dog-or-cat.streamlit.app/)** (if it's asleep, click the button and wait a little)
+- **[See its code](https://github.com/DimosTheocharis/Is-it-Dog-or-Cat)**
+
+The web page is made with Streamlit. The server is made with FastAPI and runs on Google Cloud Run, inside a Docker container.
+
 ## Best model
 
 | | |
