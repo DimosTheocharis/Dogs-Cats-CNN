@@ -9,7 +9,7 @@ class Logger:
         self.file.parent.mkdir(parents=True, exist_ok=True)
 
 
-    def print(self, messages: list[str], log: bool | None = None) -> None:
+    def print(self, messages: str | list[str], log: bool | None = None) -> None:
         if isinstance(messages, str):
             messages = [messages]
         for message in messages:
@@ -21,4 +21,3 @@ class Logger:
                 f.write("\n")
                 for message in messages:
                     f.write(message + "\n")
-        

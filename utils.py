@@ -46,31 +46,27 @@ def augment(x):                       # x: (B, 3, S, S)
     return padded[b, c, rows, cols]                  # (B,3,S,S)
 
 
-
 def create_experiment_folder(config: Config) -> Path:
     '''
     Create the folder where one experiment's outputs are saved (model weights, accuracy plot, config).
 
-    The folder is created inside args.output_dir and is named
-    "<YYYY-MM-DD_HH_MM_SS> <args.experiment>", e.g. "2026-12-05_14_30_12 augment".
+    The folder is created inside config.output_dir and is named
+    "<YYYY-MM-DD_HH_MM_SS> <config.experiment>", e.g. "2026-12-05_14_30_12 augment".
 
     Args:
-        config: Contains the arguments given to python script. 
+        config: The settings of the experiment.
 
     Returns:
         The path of the created experiment folder.
     '''
-    if config.prepend_timestamp == True:
+    if config.prepend_timestamp:
         experiment_name = datetime.now().strftime("%Y-%m-%d_%H_%M_%S") + " " + config.experiment
     else:
         experiment_name = config.experiment
 
-
-    # Create experiment folder. Also make sure output directory exsts
+    # Create experiment folder. Also make sure output directory exists
     experiment_folder = Path(config.output_dir, experiment_name)
     experiment_folder.mkdir(parents=True, exist_ok=True)
     print(f"Experiment's directory: {experiment_folder}")
 
     return experiment_folder
-    
-    
